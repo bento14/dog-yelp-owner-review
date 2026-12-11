@@ -37,3 +37,39 @@ Judge order: (1) Yelp review of owner from dog POV, (2) real laugh/fresh observa
 - Pass 5 power: "fridge-light sausage" kept exact (2 a.m., cold light, shared) over generic "treats"; stars up front for Yelp shape.
 
 FINAL (166 chars): ★★★★ Management apologizes to the chair it bumps into, steps over me like a rug with opinions, then shares a 2 a.m. fridge-light sausage. One star off. Lease renewed.
+
+## Rebuild re-evaluation (fresh session, 2026-12-11 evening WIB)
+Original builder session predated the 14:00 UTC opening, so the entry was
+genuinely rebuilt in a new session: draft written, run, then edited.
+Skill: copywriter (candidates first, winners hide late, 5-pass edit).
+Judge order re-read from RULES.txt: dog-POV Yelp review > fresh laugh
+(no walk pun / kibble stock) > dog voice end to end > one exact household
+detail > Yelp shape; joke early beats joke saved for the end.
+
+Fresh candidates considered against the incumbent:
+1. (166, incumbent) ★★★★ Management apologizes to the chair it bumps into, steps over me like a rug with opinions, then shares a 2 a.m. fridge-light sausage. One star off. Lease renewed.
+2. (169, session draft, ran first) ★★★★ Management says sorry to the chair it bumps, steps over me like a rug with opinions, then splits a 2 a.m. fridge-light sausage with me. One star off. Lease renewed.
+3. (172) ★★★★ The chair gets a sorry when Management bumps it; I get stepped over like a rug with opinions. Then we split a 2 a.m. fridge-light sausage. One star off. Lease renewed.
+4. (152) ★★★★ Bump the chair: sorry. Step over me: nothing, I'm just a rug with opinions. But we split a 2 a.m. fridge-light sausage, so the lease renews itself.
+5. (165) ★★★★ Management apologizes to furniture and steps over family. I'm the rug with opinions. Still, we split a 2 a.m. fridge-light sausage. One star off. Lease renewed.
+6. (149) ★★★★ The chair outranks me: it gets a sorry, I get stepped over like a rug with opinions. Then we split a 2 a.m. fridge-light sausage. Lease renewed.
+7. (157) ★★★★ Service note: chair receives apology, dog receives foot traffic. Rug with opinions, apparently. 2 a.m. fridge-light sausage split evenly. Lease renewed.
+8. (159) ★★★★ Management talks to the chair nicer than me — sorry for bumping it, silence stepping over this rug with opinions. Sausage at 2 a.m. though. Lease renewed.
+
+Head-to-head notes: #4's fragments read like ad copy, not a dog; #7 is a
+human doing paperwork voice; #5 "steps over family" is warm but vaguer;
+#3 is clear but spends 172 chars saying what #6 says in 149; #2 (draft)
+keeps the joke mid-sentence. #6 puts the fresh observation first
+("The chair outranks me" — the dog ranking itself against furniture),
+which is exactly what the judge note rewards.
+
+### 5-pass edit, draft #2 -> final (from #6)
+- Pass 1 structure: hierarchy joke moved to the front; complaint ->
+  comeback -> verdict beats separated.
+- Pass 2 cuts: "with me" and the long management clause removed.
+- Pass 3 clarity: parallel "it gets a sorry, I get stepped over".
+- Pass 4 voice: read aloud — animal maths about rank, end to end.
+- Pass 5 power: "One star off." restored as a reviewer beat explaining
+  the four stars; exact 2 a.m. fridge-light sausage kept verbatim.
+
+FINAL (163 chars): ★★★★ The chair outranks me: it gets a sorry, I get stepped over like a rug with opinions. Then we split a 2 a.m. fridge-light sausage. One star off. Lease renewed.
