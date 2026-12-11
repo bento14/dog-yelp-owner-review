@@ -7,13 +7,12 @@
 Entry for the Make.fun bounty "Your Dog's One-Line Yelp Review of Living With You"
 ([bounty page](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)).
 
-## The line
+## The line (v2)
 
-> ★★★★ Management apologizes to the chair it bumps into, steps over me like a rug with opinions, then shares a 2 a.m. fridge-light sausage. One star off. Lease renewed.
+> ★★★★ He carries my poop home in a little bag like treasure, but threw away the dead frog I found. One star off for the frog. Devotion noted. Staying.
 
-One line, 166 characters: the rating, the complaint (the chair gets an
-apology, the dog gets stepped over), and the thing it keeps coming back
-for — a 2 a.m. fridge-light sausage.
+One line, 149 characters: the rating, the complaint (he treasures the poop,
+bins the frog), and the thing it keeps coming back for — his devotion.
 
 ## How it works
 
