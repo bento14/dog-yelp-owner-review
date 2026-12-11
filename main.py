@@ -1,78 +1,81 @@
 #!/usr/bin/env python3
-"""Make.fun entry v2: "Your Dog's One-Line Yelp Review of Living With You".
+"""Dog's Yelp review of its owner — Make.fun v2 entry program.
 
-Writes one line of plain text to /output/entry.txt and nothing else.
-The line is checked against the competition gate first
-(1-199 characters, one line, UTF-8).
+Premise, judged by dog values rather than tenant logic: the human
+carries poop home in a little bag like treasure, yet binned the
+dead frog the dog proudly found. That inverted scale of worth is
+the whole joke, so it sits in the opening clause. Four stars are
+shown, not spelled; the missing star is explained in reviewer
+language ("One star off for the frog"); devotion is the service
+note that keeps the customer; "Staying." is the verdict.
 
-First draft of the v2 line, in the dog's own voice:
-
-    Four stars. He picks up my poop in a bag and carries it all
-    the way home like it is treasure, but when I found a dead
-    frog he threw it in the bin. I do not understand his values.
-    He is devoted though, so I will stay.
-
-Second editing pass (genuine restructure, copywriter 5-pass edit):
-v1 reasoned like a tenant ("Management", "Lease renewed") and its
-pronoun was muddy, so v2 is rebuilt around what a dog actually
-values. The rating became four star glyphs up front. The two
-objects were put in direct contrast in one sentence — poop carried
-home "like treasure" against the dead frog thrown away — so the
-joke lands in the first clause and the dog's bafflement needs no
-explaining. "I do not understand his values" was cut as
-throat-clearing; "One star off for the frog" says it in reviewer
-language. The comeback is his devotion, noted like a regular
-notes good service, and the verdict is one word: "Staying."
-Final line, 149 characters:
-
-    ★★★★ He carries my poop home in a little bag like treasure,
-    but threw away the dead frog I found. One star off for the
-    frog. Devotion noted. Staying.
-
-Why it fits the judge's brief, in order: (1) a Yelp review of the
-owner from the dog's point of view — rating, complaint, and the
-thing it keeps coming back for (his devotion); (2) the laugh is a
-fresh, lived observation — he treasures the poop and bins the
-frog — not a walk pun or a kibble grumble; (3) the voice is an
-animal reasoning by animal values end to end; (4) it is pinned to
-one household by the little bag and the dead frog; (5) stars,
-"One star off" and "Staying" wear the review shape without
-crowding the joke, which lands in the first clause.
+The program assembles the single line from its review beats,
+checks it against the gate (single line, 1-199 chars, UTF-8,
+no surrounding whitespace), and writes it to /output/entry.txt.
 """
 
-import sys
+from dataclasses import dataclass
 from pathlib import Path
+import sys
 
-MAX_CHARS = 199
-OUTPUT_PATH = Path("/output/entry.txt")
-
-# The review in its Yelp parts: what he treasures, what he threw
-# away, the deduction, and the verdict.
-HE_TREASURES = "★★★★ He carries my poop home in a little bag like treasure,"
-HE_THREW_AWAY = "but threw away the dead frog I found."
-DEDUCTION = "One star off for the frog."
-VERDICT = "Devotion noted. Staying."
-
-ENTRY = f"{HE_TREASURES} {HE_THREW_AWAY} {DEDUCTION} {VERDICT}"
+DESTINATION = Path("/output/entry.txt")
+GATE_MAX = 199  # competition cap, in characters
 
 
-def validate_entry(text: str) -> None:
-    if not text or text != text.strip():
-        sys.exit("entry must be non-empty with no surrounding whitespace")
-    if len(text) > MAX_CHARS:
-        sys.exit(f"entry is {len(text)} chars, over the {MAX_CHARS}-char gate")
-    if "\n" in text or "\r" in text:
-        sys.exit("entry must be a single line")
-    try:
-        text.encode("utf-8")
-    except UnicodeEncodeError:
-        sys.exit("entry must be valid UTF-8 text")
+@dataclass(frozen=True)
+class Review:
+    """One Yelp-style review split into its rhetorical beats."""
+
+    rating_and_praise: str
+    complaint: str
+    deduction: str
+    closing: str
+
+    @property
+    def text(self) -> str:
+        beats = (
+            self.rating_and_praise,
+            self.complaint,
+            self.deduction,
+            self.closing,
+        )
+        return " ".join(beats)
+
+
+REVIEW = Review(
+    rating_and_praise=(
+        "★★★★ He carries my poop home in a little bag like treasure,"
+    ),
+    complaint="but threw away the dead frog I found.",
+    deduction="One star off for the frog.",
+    closing="Devotion noted. Staying.",
+)
+
+
+def check_gate(text: str) -> None:
+    """Fail loudly if the line would break the competition gate."""
+    problems = []
+    if not text.strip() or text != text.strip():
+        problems.append("empty or padded with whitespace")
+    if len(text) > GATE_MAX:
+        problems.append(f"{len(text)} chars exceeds {GATE_MAX}")
+    if any(ch in text for ch in "\r\n"):
+        problems.append("contains a line break")
+    if problems:
+        sys.exit("invalid entry: " + "; ".join(problems))
+    text.encode("utf-8")  # raises if not encodable
+
+
+def emit(line: str, destination: Path = DESTINATION) -> None:
+    """Write the validated line exactly as-is, no trailing newline."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(line, encoding="utf-8", newline="")
 
 
 def main() -> None:
-    validate_entry(ENTRY)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY, encoding="utf-8", newline="")
+    line = REVIEW.text
+    check_gate(line)
+    emit(line)
 
 
 if __name__ == "__main__":
