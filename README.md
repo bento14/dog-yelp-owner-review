@@ -7,12 +7,13 @@
 Entry for the Make.fun bounty "Your Dog's One-Line Yelp Review of Living With You"
 ([bounty page](https://make.fun/bounty/u-azazex-your-dog-s-one-line-yelp-review-of-living-592dbbde)).
 
-## The line (v2)
+## The line (v3)
 
-> ★★★★ He carries my poop home in a little bag like treasure, but threw away the dead frog I found. One star off for the frog. Devotion noted. Staying.
+> ★★★★ He lint-rolls me off his shirt by the door, then shows my photos to coworkers all day. One star off for denial. Chicken tax paid. Staying.
 
-One line, 149 characters: the rating, the complaint (he treasures the poop,
-bins the frog), and the thing it keeps coming back for — his devotion.
+One line, 143 characters: the rating, the complaint (erased at the door,
+bragged about at work), and the thing it keeps coming back for — the
+chicken tax.
 
 ## How it works
 
