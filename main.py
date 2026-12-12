@@ -1,81 +1,72 @@
 #!/usr/bin/env python3
-"""Dog's Yelp review of its owner — Make.fun v2 entry program.
+"""Dog's Yelp review of its owner — Make.fun v3 entry program.
 
-Premise, judged by dog values rather than tenant logic: the human
-carries poop home in a little bag like treasure, yet binned the
-dead frog the dog proudly found. That inverted scale of worth is
-the whole joke, so it sits in the opening clause. Four stars are
-shown, not spelled; the missing star is explained in reviewer
-language ("One star off for the frog"); devotion is the service
-note that keeps the customer; "Staying." is the verdict.
+Premise, judged by dog evidence: my hair on his shirt gets
+lint-rolled off by the door every morning, yet my photos get
+shown to his coworkers all day. Erased in person, bragged about
+in pictures — that contradiction is the whole joke, so it opens
+the line. Four stars are shown, not spelled; the missing star is
+explained in reviewer language ("One star off for denial"); the
+chicken tax is the comeback that keeps this customer; "Staying."
+is the verdict.
 
-The program assembles the single line from its review beats,
-checks it against the gate (single line, 1-199 chars, UTF-8,
-no surrounding whitespace), and writes it to /output/entry.txt.
+Second editing pass (copywriter 5-pass): the first draft's
+"keeps a lint roller by the door to erase me before work" was
+cut to the verb "lint-rolls me off his shirt by the door" —
+shorter, visual, and the dog is the object being removed, which
+is exactly how it feels from the floor. "He pays a chicken tax
+at home, so I am staying" tightened to "Chicken tax paid.
+Staying." Final line, 143 characters:
+
+    ★★★★ He lint-rolls me off his shirt by the door, then shows
+    my photos to coworkers all day. One star off for denial.
+    Chicken tax paid. Staying.
+
+The program joins the review beats, checks the competition gate
+(single line, 1-199 chars, UTF-8, no surrounding whitespace),
+and writes the line to /output/entry.txt with no trailing
+newline.
 """
 
-from dataclasses import dataclass
-from pathlib import Path
 import sys
+from pathlib import Path
 
-DESTINATION = Path("/output/entry.txt")
 GATE_MAX = 199  # competition cap, in characters
+DESTINATION = Path("/output/entry.txt")
 
-
-@dataclass(frozen=True)
-class Review:
-    """One Yelp-style review split into its rhetorical beats."""
-
-    rating_and_praise: str
-    complaint: str
-    deduction: str
-    closing: str
-
-    @property
-    def text(self) -> str:
-        beats = (
-            self.rating_and_praise,
-            self.complaint,
-            self.deduction,
-            self.closing,
-        )
-        return " ".join(beats)
-
-
-REVIEW = Review(
-    rating_and_praise=(
-        "★★★★ He carries my poop home in a little bag like treasure,"
-    ),
-    complaint="but threw away the dead frog I found.",
-    deduction="One star off for the frog.",
-    closing="Devotion noted. Staying.",
+# The review as beats: erasure, bragging, deduction, comeback.
+BEATS = (
+    "★★★★ He lint-rolls me off his shirt by the door,",
+    "then shows my photos to coworkers all day.",
+    "One star off for denial.",
+    "Chicken tax paid. Staying.",
 )
 
 
-def check_gate(text: str) -> None:
+def build_line() -> str:
+    """Assemble the single-line review from its beats."""
+    return " ".join(BEATS)
+
+
+def validate(text: str) -> None:
     """Fail loudly if the line would break the competition gate."""
     problems = []
-    if not text.strip() or text != text.strip():
+    if text != text.strip() or not text:
         problems.append("empty or padded with whitespace")
     if len(text) > GATE_MAX:
         problems.append(f"{len(text)} chars exceeds {GATE_MAX}")
-    if any(ch in text for ch in "\r\n"):
+    if "\r" in text or "\n" in text:
         problems.append("contains a line break")
     if problems:
         sys.exit("invalid entry: " + "; ".join(problems))
     text.encode("utf-8")  # raises if not encodable
 
 
-def emit(line: str, destination: Path = DESTINATION) -> None:
-    """Write the validated line exactly as-is, no trailing newline."""
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(line, encoding="utf-8", newline="")
-
-
 def main() -> None:
-    line = REVIEW.text
-    check_gate(line)
-    emit(line)
+    line = build_line()
+    validate(line)
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(line, encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":
